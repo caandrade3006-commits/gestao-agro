@@ -1,0 +1,12 @@
+.env*
+*.sqlite*
+*.db
+*.json
+*.log
+*.csv
+*.zip
+*.pem
+*.key
+backups/
+__pycache__/
+.DS_Store
