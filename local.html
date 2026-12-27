@@ -1654,7 +1654,10 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-action]');if
  else if(!user50||forbidden50(a)){toast('ACESSO RESTRITO');}
  else handled=false;
  }catch(err){toast(err.message)}if(handled){e.preventDefault();e.stopImmediatePropagation()}},true);
-document.addEventListener('submit',e=>{let f=e.target.id,handled=true;try{
+document.addEventListener('submit',e=>{
+ // O formulário de nuvem autentica no Supabase e trata seu próprio envio.
+ if(e.target===document.querySelector('#vaCloudBox > form'))return
+ let f=e.target.id,handled=true;try{
  if(f==='loginForm50'){login50()}
  else if(!user50){throw Error('FAÇA LOGIN')}
  else if(f==='pinForm50'){api50('POST','password',{current:val('oldPin50'),pin:val('newPin50')});$('#pinDialog50').close();user50=api50('GET','me').user;load50();render();toast('SENHA ALTERADA')}
@@ -2428,7 +2431,7 @@ function readyLocal(){
  const fail=()=>offline.textContent='Acesso offline indisponível. Abra com internet e permita o armazenamento neste navegador.'
  if(!('serviceWorker' in navigator)||!('caches' in window))return fail()
  offlineRegistration.then(r=>{if(!r)throw Error();return navigator.serviceWorker.ready}).then(async reg=>{
-  let key='agro-v7-'+reg.scope+'-local17'
+  let key='agro-v7-'+reg.scope+'-local18'
   if(!await caches.has(key))return fail()
   const cache=await caches.open(key)
   for(const path of ['./','local.html','app.webmanifest','logo.webp'])if(!await cache.match(new URL(path,reg.scope).href))return fail()
@@ -2804,6 +2807,7 @@ function draw(){
  if(!form.reportValidity())return
  const payload={email:email.value.trim(),password:pass.value}
  if(create&&pass.value.length<12)fail('Crie uma senha com pelo menos 12 caracteres.')
+ login.textContent=create?'Criando conta…':'Entrando…'
  const r=await call(create?'/auth/v1/signup':'/auth/v1/token?grant_type=password',payload)
  if(!r?.access_token){note='Confira o e-mail de confirmação. Após confirmar, volte a este site e entre.';return}
  remember(r);await refresh()
