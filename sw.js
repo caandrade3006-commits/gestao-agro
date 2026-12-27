@@ -1,4 +1,4 @@
-const scope=self.registration.scope,prefix='agro-v7-'+scope+'-',cacheId=prefix+'local13'
+const scope=self.registration.scope,prefix='agro-v7-'+scope+'-',cacheId=prefix+'local17'
 const urls=['./','index.html','local.html','icon-192.png','icon-512.png','app.webmanifest','logo.webp'].map(path=>new URL(path,scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheId)
@@ -16,10 +16,12 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(cacheId)
   const hit=await cache.match(url.href)
-  if(hit)return hit
+  if(hit&&req.mode!=="navigate")return hit
+  try{
   const response=await fetch(req)
   if(response.ok&&!response.redirected&&!req.url.includes('?'))await cache.put(url.href,response.clone()).catch(()=>{})
   return response
+  }catch(e){if(hit)return hit;throw e}
  })())
 })
 self.addEventListener('notificationclick',e=>{
