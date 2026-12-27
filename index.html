@@ -1,8 +1,69 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viveiro Andrade • Gestão Agro</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11291e">
+<meta name="referrer" content="no-referrer">
+<title>Acessar sistema | Viveiro Andrade</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#214935,#091a14 70%);font:16px/1.55 system-ui;color:#f4fff8;min-height:100dvh;display:grid;place-items:center;padding:22px}main{max-width:468px;width:100%}header{display:flex;align-items:center;gap:16px}img{width:74px;border-radius:50%}b{display:block;text-transform:uppercase;letter-spacing:.09em}small{color:#b8d6c5}h1{letter-spacing:-.04em;font-size:36px;line-height:1.1;margin:36px 0 20px}section,details{border:1px solid #41624f;background:#193226;border-radius:20px;padding:21px;margin-bottom:14px}h2,summary{font-size:19px;margin:0;font-weight:700}p{color:#c4dbce;margin:10px 0 19px}a,button,input{display:block;font:inherit;cursor:pointer;background:#a2efb8;text-align:center;color:#10271a;font-weight:700;padding:13px;width:100%;border-radius:10px;border:0;text-decoration:none}summary{cursor:pointer}input{margin:7px 0 12px;background:#0b2119;color:white;border:1px solid #658773;text-align:left;font-weight:400}output{color:#ffccac}
-main{max-width:530px}h1{font-weight:750;margin-top:28px}section{background:linear-gradient(130deg,#204735,#152e25);box-shadow:0 18px 45px #0002}header small{color:#a7edbb}summary{font-size:17px}section a:hover{background:#c8ffce}footer{font-size:14px;color:#c3dbca;display:flex;align-items:center;gap:9px;margin:20px 4px}footer:before{content:'';width:9px;height:9px;border-radius:50%;background:#a2efb8}</style><main><header><img alt="" src="logo.webp"><div><b>Viveiro Andrade</b><small>Gestão Agro • 7.0</small></div></header><h1>Gestão do viveiro</h1>
-<section><h2>Área local</h2><p>Registre vendas, acompanhe o estoque e confira o caixa. A base de teste fica neste navegador. Exporte uma cópia antes de mudar de aparelho.</p><a href="./local.html">Abrir Agro local →</a></section>
-<details><summary>Conectar ao PC da empresa</summary><p>Para acessar a base da empresa, conecte os dois aparelhos à rede privada do Tailscale e inicie o servidor no PC. Cole o endereço do Agro exibido na central. Faça login somente no servidor da empresa.</p>
-<form><label>Endereço privado do Agro<input required placeholder="https://nome.rede.ts.net:8443" autocapitalize="off" spellcheck="false"></label><button>Abrir servidor privado ↗</button><output role="alert"></output></form></details><footer>Para a base compartilhada, use o servidor da empresa.</footer></main>
-<script>document.querySelector('form').onsubmit=e=>{e.preventDefault();let host=e.target.querySelector('input').value.trim().match(/^(?:https:\/\/)?([a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(?::8443)?\/?$/i);if(host)location.assign('https://'+host[1]+':8443/');else document.querySelector('output').textContent='Confira o endereço .ts.net do Agro na porta 8443.'}</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Acesso offline indisponível'))</script></html>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f1faf4;background:#0b1d15}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 17% 5%,#254b36 0%,#112a1d 45%,#0a1913 85%)}
+main{width:min(100%,458px);margin:auto}.login{border:1px solid #476c55;border-radius:25px;background:linear-gradient(155deg,#203e2d,#132b20 84%);padding:clamp(22px,6vw,38px);box-shadow:0 24px 80px #0005}
+header{display:flex;align-items:center;gap:15px;margin-bottom:30px}header img{width:66px;height:66px;object-fit:contain;border-radius:50%;flex:none}header strong{font-size:14px;letter-spacing:.05em;display:block}header span{display:block;color:#b7d0c0;font-size:11px;letter-spacing:.07em;margin-top:5px}
+h1{font-size:clamp(26px,6.7vw,34px);font-weight:850;letter-spacing:-.035em;line-height:1.14;margin:0 0 12px;text-transform:uppercase}p{color:#c4d8cb;margin:0 0 23px;font-size:14px}.status{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #68896c52;border-radius:10px;color:#ead9ae;background:#8a7a301a;margin:0 0 22px;font-size:12px;font-weight:650}.dot{width:8px;height:8px;border-radius:50%;background:#e6ba65;flex:none}
+label{display:block;font-size:12px;color:#d4e6d9;font-weight:700;letter-spacing:.045em;text-transform:uppercase}input[type=url]{display:block;width:100%;padding:13px 12px;border:1px solid #51735d;background:#0f261a;color:#fff;border-radius:10px;margin:7px 0 8px;font:16px system-ui;min-height:48px}input::placeholder{color:#a2b7aa;font-size:14px}.hint{font-size:12px;color:#b7cabe;margin-bottom:15px}.remember{display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;color:#d3e4d7;font-weight:500;margin:10px 0 18px}.remember input{width:18px;height:18px;margin:0;accent-color:#79c48b}
+button,.button{appearance:none;border:1px solid #60836a;text-decoration:none;display:block;width:100%;text-align:center;min-height:47px;border-radius:10px;padding:12px;color:#e0f4e5;background:#183323;font:bold 14px/1.4 system-ui;cursor:pointer}.primary{background:linear-gradient(110deg,#327e48,#59a96d);border-color:#67b77b;color:#fff}.primary:hover{background:#438b58}.button:hover{background:#294b35}button:active,.button:active{transform:scale(.99)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #94e2ae;outline-offset:3px}.error{color:#ffc4c8;font-size:13px;display:block;min-height:0;margin-top:10px}.error:empty{display:none}.sep{height:1px;background:#47654f80;margin:22px 0 17px}.local-tip{text-align:center;color:#adccba;font-size:12px;margin:8px 0 0}.demo{margin:18px 0 0;border:1px solid #355444;border-radius:13px;padding:13px 15px;color:#c4d7ca;background:#11291e}.demo summary{cursor:pointer;font-size:13px;font-weight:650}.demo p{font-size:12px;margin:12px 0}.demo a{color:#a1e4b5;font-weight:650;font-size:13px;text-decoration:underline}
+footer{text-align:center;font-size:11px;color:#98b5a4;margin:19px 0 0;letter-spacing:.035em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="login" aria-labelledby="title">
+<header><img src="./logo.webp" alt="Logotipo Viveiro Andrade" width="66" height="66"><div><strong>VIVEIRO ANDRADE</strong><span>GESTÃO MULTIEMPRESA • WEB</span></div></header>
+<h1 id="title">Acessar sistema</h1>
+<p>Entre com a mesma conta e senha numérica cadastradas no Agro.</p>
+<div class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="state">Servidor da empresa ainda não conectado</span></div>
+<form id="connect" novalidate>
+<label for="server">Endereço privado do servidor</label>
+<input id="server" type="url" inputmode="url" placeholder="https://pc.rede.ts.net:8443" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required aria-describedby="hint">
+<div id="hint" class="hint">Use o endereço mostrado na Central do Carlos. O login e a senha serão solicitados pelo próprio servidor.</div>
+<label class="remember"><input id="remember" type="checkbox"> Lembrar endereço neste aparelho</label>
+<button class="primary" type="submit">CONTINUAR PARA LOGIN</button>
+<output class="error" id="error" role="alert"></output>
+</form>
+<div class="sep"></div>
+<a class="button" href="http://127.0.0.1:8791/" rel="noreferrer">Estou no PC do Carlos</a>
+<p class="local-tip">Abre o mesmo login do aplicativo quando a central estiver iniciada.</p>
+</section>
+<details class="demo"><summary>Área de testes local</summary><p>Esta área usa apenas os dados do navegador e não oferece o acesso à base da empresa. Os registros de teste existentes serão preservados.</p><a href="./local.html">Abrir área de testes</a></details>
+<footer>VIVEIRO ANDRADE • GESTÃO AGRO</footer>
+</main>
+<script>
+'use strict';
+const server=document.querySelector('#server'),remember=document.querySelector('#remember'),err=document.querySelector('#error'),state=document.querySelector('#state');
+const key='agro-private-server-v1';
+function address(raw){
+ const s=raw.trim();
+ const match=s.match(/^(?:https:\/\/)?([a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.ts\.net)(?::8443)?\/?$/i);
+ return match?'https://'+match[1].toLowerCase()+':8443/':null;
+}
+try{const saved=address(localStorage.getItem(key)||'');if(saved){server.value=saved;remember.checked=true;state.textContent='Endereço lembrado • conexão a confirmar'}}catch{}
+server.addEventListener('input',()=>{err.textContent='';state.textContent='Servidor da empresa ainda não conectado'});
+remember.addEventListener('change',()=>{if(!remember.checked)try{localStorage.removeItem(key)}catch{}});
+document.querySelector('#connect').addEventListener('submit',e=>{
+ e.preventDefault();const dest=address(server.value);
+ if(!dest){err.textContent='Informe o endereço privado .ts.net do Agro, na porta 8443.';server.focus();return}
+ try{if(remember.checked)localStorage.setItem(key,dest);else localStorage.removeItem(key)}catch{}
+ state.textContent='Abrindo o servidor da empresa…';
+ location.assign(dest);
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
