@@ -1,4 +1,4 @@
-const scope=self.registration.scope,prefix='agro-v7-'+scope+'-',cacheId=prefix+'local30'
+const scope=self.registration.scope,prefix='agro-v7-'+scope+'-',cacheId=prefix+'local31'
 const urls=['./','index.html','local.html','icon-192.png','icon-512.png','app.webmanifest','logo.webp'].map(path=>new URL(path,scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheId)
